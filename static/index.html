@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiVec Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>LexiVec</h1>
+          <p>BM25 + FAISS Engine</p>
+        </div>
+      </div>
+
+      <button id="new-chat-btn" class="btn-primary full-width">+ New Chat</button>
+
+      <section class="sidebar-section">
+        <h2>Upload Document</h2>
+        <form id="upload-form" class="upload-box">
+          <input type="file" id="file-input" accept=".pdf,.txt" required />
+          <button type="submit" id="upload-btn" class="btn-secondary full-width">
+            Upload &amp; Index
+          </button>
+          <p id="upload-status" class="status-text"></p>
+        </form>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Hybrid Weight (α)</h2>
+        <div class="slider-card">
+          <div class="slider-header">
+            <span>BM25 (0.0)</span>
+            <strong id="alpha-value">0.50</strong>
+            <span>FAISS (1.0)</span>
+          </div>
+          <input
+            type="range"
+            id="alpha-slider"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.5"
+          />
+          <p id="alpha-mode" class="slider-mode">Balanced Hybrid</p>
+        </div>
+      </section>
+
+      <section class="sidebar-section scrollable">
+        <h2>Indexed Files</h2>
+        <ul id="documents-list" class="item-list">
+          <li class="empty-state">No files indexed yet.</li>
+        </ul>
+      </section>
+
+      <section class="sidebar-section scrollable">
+        <h2>Chat History</h2>
+        <ul id="sessions-list" class="item-list">
+          <li class="empty-state">No past sessions.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <h2 id="session-title">New Chat</h2>
+          <span id="session-id-badge" class="badge"></span>
+        </div>
+      </header>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="welcome-card">
+          <h3>Ask your documents anything</h3>
+          <p>
+            Upload a PDF or TXT file in the sidebar, tune the <strong>α</strong> slider
+            between keyword (BM25) and semantic (FAISS) retrieval, and ask a question below.
+          </p>
+        </div>
+      </div>
+
+      <form id="ask-form" class="chat-input-bar">
+        <input
+          type="text"
+          id="query-input"
+          placeholder="Ask a question about your indexed documents..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="send-btn" class="btn-primary">Ask</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
